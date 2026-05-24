@@ -75,4 +75,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  console.log("GoRide app running at " + window.location.origin);
 });
