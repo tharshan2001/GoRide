@@ -51,21 +51,22 @@ public class DispatchController {
 
     @PostMapping("/tasks/update")
     public String updateTask(@RequestParam String bookingId, @RequestParam String status,
-                             HttpSession session, Model model) {
+                             @RequestParam(required = false) Double fare,
+                             HttpSession session) {
         UserView user = (UserView) session.getAttribute("loggedInUser");
         if (user == null) return "redirect:/login";
         bookingService.findById(bookingId).ifPresent(b -> {
             if ("PENDING".equals(b.getStatus()) && "CONFIRMED".equals(status)) {
-                bookingService.assignDriver(bookingId, user.getId());
+                bookingService.assignDriver(bookingId, user.getId(), fare != null ? fare : 0);
             } else if (user.getId().equals(b.getDriverId())) {
                 b.setStatus(status);
-                bookingService.update(b);
-                if ("COMPLETED".equals(status) && b.getDriverId() != null) {
+                if ("COMPLETED".equals(status)) {
                     driverService.findById(b.getDriverId()).ifPresent(d -> {
                         d.setStatus("AVAILABLE");
                         driverService.update(d);
                     });
                 }
+                bookingService.update(b);
             }
         });
         if ("COMPLETED".equals(status)) {

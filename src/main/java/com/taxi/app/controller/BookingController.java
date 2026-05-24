@@ -44,7 +44,6 @@ public class BookingController {
         UserView user = (UserView) session.getAttribute("loggedInUser");
         if (user == null) return "redirect:/login";
 
-        double fare = bookingService.calculateFare(req.getDistance(), req.isCooperation());
         Booking b = new Booking();
         b.setPassengerId(user.getId());
         b.setPickupLocation(req.getPickupLocation());
@@ -52,12 +51,11 @@ public class BookingController {
         b.setVehicleType(req.getVehicleType());
         b.setBookingType(req.getBookingType());
         b.setScheduledTime(req.getScheduledTime());
-        b.setFare(fare);
+        b.setFare(0);
         b.setPaymentMethod(req.getPaymentMethod());
-        b.setCooperation(req.isCooperation());
 
         bookingService.createBooking(b);
-        model.addAttribute("message", "Booking created successfully. Fare: $" + fare);
+        model.addAttribute("message", "Booking created successfully. A driver will set the fare upon acceptance.");
         return "booking";
     }
 

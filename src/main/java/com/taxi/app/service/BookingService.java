@@ -43,12 +43,13 @@ public class BookingService {
         return bookingRepository.save(booking);
     }
 
-    public Booking assignDriver(String bookingId, String driverId) {
+    public Booking assignDriver(String bookingId, String driverId, double fare) {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingId));
         Driver driver = driverRepository.findById(driverId)
                 .orElseThrow(() -> new IllegalArgumentException("Driver not found: " + driverId));
         booking.setDriverId(driverId);
+        booking.setFare(fare);
         booking.setStatus("CONFIRMED");
         driver.setStatus("BUSY");
         driverRepository.save(driver);

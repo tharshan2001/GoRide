@@ -2,7 +2,6 @@
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <% String flash = (String) session.getAttribute("flash"); session.removeAttribute("flash"); request.setAttribute("flash", flash); %>
 <html><head><title>Dispatch Tasks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css"><script src="https://unpkg.com/lucide@latest"></script></head><body>
-<div class="top-header"><div class="logo">Go<span>Ride</span></div></div>
 <jsp:include page="driver-sidebar.jsp"><jsp:param name="title" value="Dispatch Tasks"/></jsp:include>
 <c:if test="${not empty flash}"><div class="alert alert-success">${flash}</div></c:if>
 <div class="card">
@@ -12,14 +11,17 @@
 <tbody>
 <c:forEach var="b" items="${tasks}">
 <tr>
-<td>${b.bookingId}</td><td>${b.passengerName}</td><td>${b.pickup}</td><td>${b.drop}</td><td>$${b.fare}</td>
+<td>${b.bookingId}</td><td>${b.passengerName}</td><td>${b.pickup}</td><td>${b.drop}</td>
+<td><c:choose><c:when test="${b.fare == 0}">TBD</c:when><c:otherwise>$${b.fare}</c:otherwise></c:choose></td>
 <td><span class="badge ${b.status == 'PENDING' ? 'badge-warning' : b.status == 'CONFIRMED' ? 'badge-info' : b.status == 'IN_PROGRESS' ? 'badge-info' : 'badge-success'}">${b.status}</span></td>
 <td>
 <c:choose>
 <c:when test="${b.status == 'PENDING'}">
-<form method="post" action="/tasks/update" style="display:inline">
+<form method="post" action="/tasks/update" style="display:inline-flex;gap:4px;align-items:center;">
 <input type="hidden" name="bookingId" value="${b.bookingId}"/>
 <input type="hidden" name="status" value="CONFIRMED"/>
+<input type="number" name="fare" step="0.01" min="1" required placeholder="Fare $"
+  style="width:80px;padding:4px 8px;border:1px solid var(--hairline);border-radius:4px;background:var(--surface);color:var(--ink);font-size:.8rem;"/>
 <button type="submit" class="btn btn-success btn-sm">Accept</button>
 </form>
 </c:when>
