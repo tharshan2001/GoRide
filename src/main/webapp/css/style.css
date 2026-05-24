@@ -298,8 +298,17 @@ color:#fff;margin-bottom:16px;
 .lp-btn-lg { padding:14px 28px;font-size:.95rem;height:auto; }
 .lp-hero .btn-outline { border-color:rgba(255,255,255,.4);color:#fff; }
 .lp-hero .btn-outline:hover { border-color:#fff;background:rgba(255,255,255,.08); }
-.lp-hero-car { position:absolute;right:5%;bottom:15%;z-index:1;opacity:.6;animation:lp-drive 3s ease-in-out infinite; }
-@keyframes lp-drive { 0%,100%{transform:translateX(0)} 50%{transform:translateX(20px)} }
+.lp-hero-car {
+  position:absolute;right:8%;bottom:18%;z-index:1;opacity:.95;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));
+  animation:lp-road-vibration .15s linear infinite;
+}
+.lp-hero-car .car-body { animation:lp-chassis-bounce .6s ease-in-out infinite; }
+.lp-hero-car .wheel-back,
+.lp-hero-car .wheel-front { animation:lp-spin .4s linear infinite; }
+@keyframes lp-road-vibration { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-.5px)} }
+@keyframes lp-chassis-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+@keyframes lp-spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
 
 .lp-section { padding:100px 24px; }
 .lp-container { max-width:1100px;margin:0 auto; }
