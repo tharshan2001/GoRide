@@ -82,12 +82,12 @@ public class BookingController {
     }
 
     @PostMapping("/cancel")
-    public String cancelBooking(@RequestParam String id, HttpSession session, Model model) {
+    public String cancelBooking(@RequestParam String id, HttpSession session) {
         UserView user = (UserView) session.getAttribute("loggedInUser");
         if (user == null) return "redirect:/login";
 
         boolean ok = bookingService.cancelById(id);
-        model.addAttribute("message", ok ? "Booking cancelled" : "Booking not found");
+        session.setAttribute("flash", ok ? "Booking cancelled." : "Booking not found.");
         return "redirect:/my-bookings";
     }
 

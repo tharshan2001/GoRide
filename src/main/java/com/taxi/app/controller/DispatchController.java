@@ -36,7 +36,14 @@ public class DispatchController {
         List<Booking> driverTasks = all.stream()
                 .filter(b -> "PENDING".equals(b.getStatus())
                         || (user.getId().equals(b.getDriverId())
-                        && ("CONFIRMED".equals(b.getStatus()) || "IN_PROGRESS".equals(b.getStatus()))))
+                        && ("CONFIRMED".equals(b.getStatus())
+                            || "IN_PROGRESS".equals(b.getStatus())
+                            || "COMPLETED".equals(b.getStatus()))))
+                .sorted((a, b1) -> {
+                    if ("COMPLETED".equals(a.getStatus()) && !"COMPLETED".equals(b1.getStatus())) return 1;
+                    if (!"COMPLETED".equals(a.getStatus()) && "COMPLETED".equals(b1.getStatus())) return -1;
+                    return 0;
+                })
                 .collect(Collectors.toList());
         model.addAttribute("tasks", toViews(driverTasks));
         return "dispatch-tasks";
@@ -44,7 +51,7 @@ public class DispatchController {
 
     @PostMapping("/tasks/update")
     public String updateTask(@RequestParam String bookingId, @RequestParam String status,
-                             HttpSession session) {
+                             HttpSession session, Model model) {
         UserView user = (UserView) session.getAttribute("loggedInUser");
         if (user == null) return "redirect:/login";
         bookingService.findById(bookingId).ifPresent(b -> {
@@ -61,6 +68,11 @@ public class DispatchController {
                 }
             }
         });
+        if ("COMPLETED".equals(status)) {
+            session.setAttribute("flash", "Task completed successfully.");
+        } else if ("CONFIRMED".equals(status)) {
+            session.setAttribute("flash", "Task accepted.");
+        }
         return "redirect:/tasks";
     }
 

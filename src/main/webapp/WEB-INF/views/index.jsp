@@ -58,17 +58,13 @@
 
   <!-- Road -->
   <g class="road">
-    <rect x="0" y="109" width="320" height="16" fill="#1e293b" opacity=".6"/>
-    <rect x="0" y="109" width="320" height="2" fill="#475569" opacity=".5"/>
-    <!-- Dashed centre line -->
-    <line x1="10" y1="117" x2="34" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="50" y1="117" x2="74" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="90" y1="117" x2="114" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="130" y1="117" x2="154" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="170" y1="117" x2="194" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="210" y1="117" x2="234" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="250" y1="117" x2="274" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
-    <line x1="290" y1="117" x2="314" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <rect x="-10" y="109" width="340" height="16" fill="#1e293b" opacity=".6"/>
+    <rect x="-10" y="109" width="340" height="2" fill="#475569" opacity=".5"/>
+    <!-- Animated dashed centre line (scrolls right-to-left) -->
+    <line x1="-10" y1="117" x2="330" y2="117" stroke="#fbbf24" stroke-width="1.5"
+          stroke-dasharray="12,10" opacity=".45">
+      <animate attributeName="stroke-dashoffset" from="22" to="0" dur=".3s" repeatCount="indefinite"/>
+    </line>
   </g>
 
   <g class="car-body">
