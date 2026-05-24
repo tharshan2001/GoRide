@@ -4,23 +4,32 @@ import com.taxi.app.dto.UserView;
 import com.taxi.app.model.Company;
 import com.taxi.app.model.Vehicle;
 import com.taxi.app.service.CompanyService;
+import com.taxi.app.service.DriverService;
+import com.taxi.app.service.UserService;
 import com.taxi.app.service.VehicleService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class FleetController {
 
     private final CompanyService companyService;
     private final VehicleService vehicleService;
+    private final DriverService driverService;
+    private final UserService userService;
 
-    public FleetController(CompanyService companyService, VehicleService vehicleService) {
+    public FleetController(CompanyService companyService, VehicleService vehicleService,
+                           DriverService driverService, UserService userService) {
         this.companyService = companyService;
         this.vehicleService = vehicleService;
+        this.driverService = driverService;
+        this.userService = userService;
     }
 
     @GetMapping("/company/setup")
@@ -115,8 +124,23 @@ public class FleetController {
         UserView user = (UserView) session.getAttribute("loggedInUser");
         if (user == null || !"ADMIN".equals(user.getRole())) return "redirect:/login";
         List<Vehicle> vehicles = vehicleService.findAll();
+        Map<String, String> ownerNames = new HashMap<>();
+        for (Vehicle v : vehicles) {
+            ownerNames.put(v.getOwnerId(), resolveOwnerName(v.getOwnerId(), v.getOwnerType()));
+        }
         model.addAttribute("vehicles", vehicles);
+        model.addAttribute("ownerNames", ownerNames);
         return "admin-vehicles";
+    }
+
+    private String resolveOwnerName(String id, String type) {
+        if ("DRIVER".equals(type)) {
+            return driverService.findById(id).map(d -> d.getName()).orElse(id);
+        }
+        if ("COMPANY".equals(type)) {
+            return companyService.findById(id).map(c -> c.getName()).orElse(id);
+        }
+        return userService.findById(id).map(u -> u.getName()).orElse(id);
     }
 
     @PostMapping("/admin/vehicles/toggle")

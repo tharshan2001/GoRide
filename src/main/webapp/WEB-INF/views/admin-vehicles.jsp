@@ -16,7 +16,7 @@
 <td>
 <span class="badge ${v.active ? 'badge-success' : 'badge-danger'}">${v.active ? 'Active' : 'Inactive'}</span>
 </td>
-<td style="font-family:monospace;font-size:.8rem;">${v.ownerId}</td>
+<td>${ownerNames[v.ownerId]}</td>
 <td>
 <div style="display:flex;gap:4px;flex-wrap:nowrap;">
 <form method="post" action="/admin/vehicles/toggle" style="display:inline">
