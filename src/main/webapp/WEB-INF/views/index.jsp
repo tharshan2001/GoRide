@@ -35,23 +35,25 @@
 </div>
 </div>
 <div class="lp-hero-car">
-<svg width="280" height="120" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g class="wheel-back" style="transform-origin:24px 95px;">
-<path d="M40 95c0 8.8-7.2 16-16 16s-16-7.2-16-16 7.2-16 16-16 16 7.2 16 16z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-<line x1="24" y1="79" x2="24" y2="95" stroke="#fff" stroke-width="2" opacity=".4"/>
-</g>
-<g class="wheel-front" style="transform-origin:256px 95px;">
-<path d="M272 95c0 8.8-7.2 16-16 16s-16-7.2-16-16 7.2-16 16-16 16 7.2 16 16z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-<line x1="256" y1="79" x2="256" y2="95" stroke="#fff" stroke-width="2" opacity=".4"/>
-</g>
-<g class="car-body">
-<path d="M236 95H44" stroke="#334155" stroke-width="2"/>
-<path d="M248 48c0-8.8-12.6-16-28-16H84c-15.4 0-28 7.2-28 16v28c0 4.4 3.6 8 8 8h176c4.4 0 8-3.6 8-8V48z" fill="#f59e0b"/>
-<path d="M220 48H84c-6.6 0-12 3.6-12 8v20c0 2.2 1.8 4 4 4h152c2.2 0 4-1.8 4-4V56c0-4.4-5.4-8-12-8z" fill="#fbbf24"/>
-<rect x="100" y="32" width="80" height="16" rx="4" fill="#0f172a" opacity=".3"/>
-<circle cx="56" cy="64" r="6" fill="#fff" opacity=".8"/>
-<circle cx="224" cy="64" r="6" fill="#fff" opacity=".8"/>
-</g>
+<svg width="280" height="120" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+  <g class="car-body">
+    <path d="M236 95H44" stroke="#334155" stroke-width="2"/>
+    <path d="M248 48c0-8.8-12.6-16-28-16H84c-15.4 0-28 7.2-28 16v28c0 4.4 3.6 8 8 8h176c4.4 0 8-3.6 8-8V48z" fill="#f59e0b"/>
+    <path d="M220 48H84c-6.6 0-12 3.6-12 8v20c0 2.2 1.8 4 4 4h152c2.2 0 4-1.8 4-4V56c0-4.4-5.4-8-12-8z" fill="#fbbf24"/>
+    <rect x="100" y="32" width="80" height="16" rx="4" fill="#0f172a" opacity=".3"/>
+    <circle cx="56" cy="64" r="6" fill="#fff" opacity=".8"/>
+    <circle cx="224" cy="64" r="6" fill="#fff" opacity=".8"/>
+  </g>
+  <g class="wheel-back">
+    <circle cx="24" cy="95" r="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <line x1="24" y1="79" x2="24" y2="95" stroke="#fff" stroke-width="2" opacity=".5"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 24 95" to="360 24 95" dur=".4s" repeatCount="indefinite"/>
+  </g>
+  <g class="wheel-front">
+    <circle cx="256" cy="95" r="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <line x1="256" y1="79" x2="256" y2="95" stroke="#fff" stroke-width="2" opacity=".5"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 256 95" to="360 256 95" dur=".4s" repeatCount="indefinite"/>
+  </g>
 </svg>
 </div>
 </section>
