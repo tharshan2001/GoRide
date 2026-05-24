@@ -26,7 +26,7 @@
 <section class="lp-hero parallax" data-speed="0.3">
 <div class="lp-hero-bg"></div>
 <div class="lp-hero-content">
-<span class="lp-badge">🚕 Your Ride, Anytime</span>
+<span class="lp-badge">Your Ride, Anytime</span>
 <h1>Ride With<br><span class="lp-highlight">Confidence</span></h1>
 <p>Reliable, fast, and affordable taxi service at your fingertips. Book a ride in seconds, track in real-time.</p>
 <div class="lp-hero-actions">
@@ -35,24 +35,164 @@
 </div>
 </div>
 <div class="lp-hero-car">
-<svg width="280" height="120" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+<svg width="320" height="130" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="taxiBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="taxiGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="taxiGlassFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="wheelTread" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Road -->
+  <g class="road">
+    <rect x="0" y="109" width="320" height="16" fill="#1e293b" opacity=".6"/>
+    <rect x="0" y="109" width="320" height="2" fill="#475569" opacity=".5"/>
+    <!-- Dashed centre line -->
+    <line x1="10" y1="117" x2="34" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="50" y1="117" x2="74" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="90" y1="117" x2="114" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="130" y1="117" x2="154" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="170" y1="117" x2="194" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="210" y1="117" x2="234" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="250" y1="117" x2="274" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+    <line x1="290" y1="117" x2="314" y2="117" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,8" opacity=".4"/>
+  </g>
+
   <g class="car-body">
-    <path d="M236 95H44" stroke="#334155" stroke-width="2"/>
-    <path d="M248 48c0-8.8-12.6-16-28-16H84c-15.4 0-28 7.2-28 16v28c0 4.4 3.6 8 8 8h176c4.4 0 8-3.6 8-8V48z" fill="#f59e0b"/>
-    <path d="M220 48H84c-6.6 0-12 3.6-12 8v20c0 2.2 1.8 4 4 4h152c2.2 0 4-1.8 4-4V56c0-4.4-5.4-8-12-8z" fill="#fbbf24"/>
-    <rect x="100" y="32" width="80" height="16" rx="4" fill="#0f172a" opacity=".3"/>
-    <circle cx="56" cy="64" r="6" fill="#fff" opacity=".8"/>
-    <circle cx="224" cy="64" r="6" fill="#fff" opacity=".8"/>
+    <!-- Ground shadow -->
+    <ellipse cx="160" cy="113" rx="140" ry="5" fill="#000" opacity=".15"/>
+
+    <!-- Rear wheel arch cutout -->
+    <path d="M42,88 A18,18 0 0,1 78,88" fill="none" stroke="#1e293b" stroke-width="3" opacity=".3"/>
+    <!-- Front wheel arch cutout -->
+    <path d="M252,88 A18,18 0 0,1 288,88" fill="none" stroke="#1e293b" stroke-width="3" opacity=".3"/>
+
+    <!-- Main body silhouette -->
+    <path d="M22,88
+      L26,60
+      C30,42 50,33 78,30
+      L155,30
+      C178,30 194,42 205,52
+      L248,52
+      C262,52 278,58 286,70
+      L292,80
+      L298,88 Z"
+      fill="url(#taxiBody)" stroke="#d97706" stroke-width="1"/>
+
+    <!-- Lower rocker panel -->
+    <path d="M22,88 L298,88 L295,76 Q292,70 286,70 L278,70 L248,70 L205,70 L155,70 L78,70 L26,70 L24,76 Z"
+      fill="#c2410c" opacity=".6"/>
+
+    <!-- Rear window -->
+    <path d="M72,34 L110,34 L150,34 L172,42 L190,50 L90,50 Z"
+      fill="url(#taxiGlass)" stroke="#0f172a" stroke-width=".5" stroke-opacity=".15"/>
+
+    <!-- Front windshield -->
+    <path d="M172,42 L190,50 L202,50 L195,40 L178,34 Z"
+      fill="url(#taxiGlassFront)" stroke="#0f172a" stroke-width=".5" stroke-opacity=".15"/>
+
+    <!-- B-pillar -->
+    <rect x="153" y="30" width="4" height="22" fill="#0f172a" opacity=".2"/>
+
+    <!-- Roof drip rail accent -->
+    <path d="M68,31 L78,30 L155,30 L170,31" fill="none" stroke="#d97706" stroke-width="1.5" opacity=".5"/>
+
+    <!-- Rear window divider -->
+    <line x1="110" y1="50" x2="110" y2="34" stroke="#0f172a" stroke-width=".5" opacity=".15"/>
+
+    <!-- Door gap line -->
+    <line x1="195" y1="52" x2="195" y2="82" stroke="#b45309" stroke-width="1" opacity=".5"/>
+
+    <!-- Rear door handle -->
+    <rect x="124" y="60" width="7" height="2.5" rx="1" fill="#0f172a" opacity=".35"/>
+    <!-- Front door handle -->
+    <rect x="178" y="60" width="7" height="2.5" rx="1" fill="#0f172a" opacity=".35"/>
+
+    <!-- Side mirror -->
+    <ellipse cx="207" cy="42" rx="4" ry="3" fill="#0f172a" opacity=".5"/>
+    <path d="M203,42 L207,42" stroke="#0f172a" stroke-width="1" opacity=".3"/>
+
+    <!-- Taillight -->
+    <path d="M24,58 L20,62 L20,72 L26,70 Z" fill="#ef4444" opacity=".85"/>
+    <path d="M22,62 L20,65 L20,72 L24,70 Z" fill="#dc2626" opacity=".6"/>
+
+    <!-- Headlight cluster -->
+    <path d="M295,68 L298,68 L300,75 L292,75 Z" fill="#fff" opacity=".85"/>
+    <circle cx="297" cy="71" r="2.5" fill="#fef08a" opacity=".7"/>
+
+    <!-- Front grille -->
+    <rect x="290" y="76" width="8" height="12" rx="1" fill="#0f172a" opacity=".6"/>
+    <line x1="292" y1="76" x2="292" y2="88" stroke="#334155" stroke-width=".5" opacity=".4"/>
+    <line x1="294" y1="76" x2="294" y2="88" stroke="#334155" stroke-width=".5" opacity=".4"/>
+    <line x1="296" y1="76" x2="296" y2="88" stroke="#334155" stroke-width=".5" opacity=".4"/>
+
+    <!-- Front bumper -->
+    <path d="M290,88 L303,88 L302,82 Q300,76 298,76 L290,76 Z" fill="#334155" opacity=".4"/>
+
+    <!-- Checkered racing stripe -->
+    <g opacity=".25">
+      <rect x="80" y="80" width="4" height="4" fill="#0f172a"/>
+      <rect x="88" y="80" width="4" height="4" fill="#0f172a"/>
+      <rect x="96" y="80" width="4" height="4" fill="#0f172a"/>
+      <rect x="104" y="80" width="4" height="4" fill="#0f172a"/>
+      <rect x="112" y="80" width="4" height="4" fill="#0f172a"/>
+      <rect x="84" y="84" width="4" height="4" fill="#0f172a"/>
+      <rect x="92" y="84" width="4" height="4" fill="#0f172a"/>
+      <rect x="100" y="84" width="4" height="4" fill="#0f172a"/>
+      <rect x="108" y="84" width="4" height="4" fill="#0f172a"/>
+    </g>
+
+    <!-- Taxi sign on roof -->
+    <rect x="122" y="24" width="36" height="8" rx="3" fill="#fbbf24" stroke="#d97706" stroke-width=".8"/>
+    <rect x="124" y="25.5" width="32" height="5" rx="2" fill="#fef08a" opacity=".5"/>
+    <text x="140" y="30.5" text-anchor="middle" font-size="5.5" font-weight="800" fill="#0f172a" font-family="Inter,sans-serif">TAXI</text>
+    <!-- Sign mounting poles -->
+    <line x1="130" y1="24" x2="130" y2="30" stroke="#d97706" stroke-width="1"/>
+    <line x1="150" y1="24" x2="150" y2="30" stroke="#d97706" stroke-width="1"/>
   </g>
+
+  <!-- Rear wheel -->
   <g class="wheel-back">
-    <circle cx="24" cy="95" r="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-    <line x1="24" y1="79" x2="24" y2="95" stroke="#fff" stroke-width="2" opacity=".5"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 24 95" to="360 24 95" dur=".4s" repeatCount="indefinite"/>
+    <!-- Tire -->
+    <circle cx="60" cy="97" r="16" fill="url(#wheelTread)" stroke="#0f172a" stroke-width="1.5"/>
+    <!-- Tire treads -->
+    <circle cx="60" cy="97" r="15" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3"/>
+    <!-- Alloy rim -->
+    <circle cx="60" cy="97" r="9" fill="#475569" stroke="#334155" stroke-width="1"/>
+    <!-- Hub -->
+    <circle cx="60" cy="97" r="3" fill="#64748b"/>
+    <!-- Spokes -->
+    <line x1="60" y1="88" x2="60" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="60" y1="97" x2="60" y2="106" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="51" y1="97" x2="60" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="60" y1="97" x2="69" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 60 97" to="360 60 97" dur=".25s" repeatCount="indefinite"/>
   </g>
+
+  <!-- Front wheel -->
   <g class="wheel-front">
-    <circle cx="256" cy="95" r="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-    <line x1="256" y1="79" x2="256" y2="95" stroke="#fff" stroke-width="2" opacity=".5"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 256 95" to="360 256 95" dur=".4s" repeatCount="indefinite"/>
+    <circle cx="270" cy="97" r="16" fill="url(#wheelTread)" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="270" cy="97" r="15" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="270" cy="97" r="9" fill="#475569" stroke="#334155" stroke-width="1"/>
+    <circle cx="270" cy="97" r="3" fill="#64748b"/>
+    <line x1="270" y1="88" x2="270" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="270" y1="97" x2="270" y2="106" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="261" y1="97" x2="270" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <line x1="270" y1="97" x2="279" y2="97" stroke="#64748b" stroke-width="2" opacity=".8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 270 97" to="360 270 97" dur=".25s" repeatCount="indefinite"/>
   </g>
 </svg>
 </div>
