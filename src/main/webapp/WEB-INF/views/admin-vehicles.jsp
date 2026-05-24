@@ -5,6 +5,35 @@
 <jsp:include page="admin-sidebar.jsp"><jsp:param name="title" value="Vehicles"/></jsp:include>
 <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
 <div class="card">
+<h3 style="margin-bottom:16px;color:var(--ink);font-weight:600;">Add Vehicle</h3>
+<form method="post" action="/admin/vehicles/add" class="form-row">
+<div class="form-group"><label>Make</label><input type="text" name="make" required/></div>
+<div class="form-group"><label>Model</label><input type="text" name="model" required/></div>
+<div class="form-group"><label>Year</label><input type="number" name="year" required/></div>
+<div class="form-group"><label>Plate</label><input type="text" name="plateNumber" required/></div>
+<div class="form-group"><label>Type</label>
+<select name="type"><option value="SEDAN">Sedan</option><option value="SUV">SUV</option><option value="VAN">Van</option><option value="LUXURY">Luxury</option></select></div>
+<div class="form-group"><label>Owner</label>
+<select name="ownerId" id="ownerId" required onchange="updateOwnerType()">
+<optgroup label="Drivers">
+<c:forEach var="d" items="${drivers}"><option value="${d.id}" class="owner-driver">${d.name}</option></c:forEach>
+</optgroup>
+<optgroup label="Companies">
+<c:forEach var="c" items="${companies}"><option value="${c.id}" class="owner-company">${c.name}</option></c:forEach>
+</optgroup>
+</select>
+<input type="hidden" name="ownerType" id="ownerType" value="DRIVER"/>
+<script>
+function updateOwnerType() {
+var sel = document.getElementById('ownerId');
+var opt = sel.options[sel.selectedIndex];
+document.getElementById('ownerType').value = opt.classList.contains('owner-company') ? 'COMPANY' : 'DRIVER';
+}
+</script></div>
+<div class="form-actions" style="grid-column:1/-1;"><button type="submit" class="btn btn-success">Add Vehicle</button></div>
+</form>
+</div>
+<div class="card">
 <div class="table-wrap">
 <table><thead><tr><th>Make</th><th>Model</th><th>Year</th><th>Plate</th><th>Type</th><th>Status</th><th>Active</th><th>Owner</th><th>Actions</th></tr></thead>
 <tbody>

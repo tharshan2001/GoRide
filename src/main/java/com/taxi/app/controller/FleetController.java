@@ -130,7 +130,34 @@ public class FleetController {
         }
         model.addAttribute("vehicles", vehicles);
         model.addAttribute("ownerNames", ownerNames);
+        model.addAttribute("drivers", driverService.findAll());
+        model.addAttribute("companies", companyService.findAll());
         return "admin-vehicles";
+    }
+
+    @PostMapping("/admin/vehicles/add")
+    public String adminAddVehicle(@RequestParam String make, @RequestParam("model") String carModel,
+                                   @RequestParam Integer year, @RequestParam String plateNumber,
+                                   @RequestParam String type, @RequestParam String ownerId,
+                                   @RequestParam String ownerType, HttpSession session, Model model) {
+        UserView user = (UserView) session.getAttribute("loggedInUser");
+        if (user == null || !"ADMIN".equals(user.getRole())) return "redirect:/login";
+        Vehicle vehicle = new Vehicle();
+        vehicle.setMake(make);
+        vehicle.setModel(carModel);
+        vehicle.setYear(year);
+        vehicle.setPlate(plateNumber);
+        vehicle.setType(type);
+        vehicle.setOwnerId(ownerId);
+        vehicle.setOwnerType(ownerType);
+        vehicle.setStatus("ACTIVE");
+        try {
+            vehicleService.add(vehicle);
+            model.addAttribute("message", "Vehicle added for " + resolveOwnerName(ownerId, ownerType));
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+        }
+        return "redirect:/admin/vehicles";
     }
 
     private String resolveOwnerName(String id, String type) {
